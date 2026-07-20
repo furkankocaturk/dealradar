@@ -1,0 +1,13 @@
+[
+  {"keyword":"ekran kartı","targetPrice":14000,"category":"GPU"},
+  {"keyword":"monitör","targetPrice":8500,"category":"Monitor"},
+  {"keyword":"klavye","targetPrice":2500,"category":"Keyboard"},
+  {"keyword":"ram","targetPrice":3500,"category":"Memory"},
+  {"keyword":"priz","targetPrice":750,"category":"Home"},
+  {"keyword":"fiş","targetPrice":500,"category":"Home"},
+  {"keyword":"yemek","targetPrice":350,"category":"Food"},
+  {"keyword":"klozet","targetPrice":2500,"category":"Home"},
+  {"keyword":"koltuğu","targetPrice":3000,"category":"Home"},
+  {"keyword":"kodu","targetPrice":null,"category":"Coupon"},
+  {"keyword":"koduyla","targetPrice":null,"category":"Coupon"}
+]

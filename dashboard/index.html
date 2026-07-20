@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DealRadar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Telegram + Forum + Fiyat Takip</p>
+        <h1>DealRadar</h1>
+        <p class="subtitle">Public Telegram kanalları, forum fırsatları ve hedef fiyat listelerini tek panelde skorlayan fırsat radarı.</p>
+      </div>
+      <div class="hero-card">
+        <span id="totalDeals">0</span>
+        <small>toplam sinyal</small>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article><strong id="hotDeals">0</strong><span>Sıcak fırsat</span></article>
+      <article><strong id="sourceCount">0</strong><span>Kaynak</span></article>
+      <article><strong id="categoryCount">0</strong><span>Kategori</span></article>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" placeholder="Ürün, kaynak veya kategori ara..." />
+      <select id="category"><option value="">Tüm kategoriler</option></select>
+    </section>
+
+    <section id="deals" class="grid"></section>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-07-20T12:07:58.532Z",
+  "totalDeals": 66,
+  "hotDeals": 1,
+  "sources": {
+    "DonanımHaber Sıcak Fırsatlar": 15,
+    "Amazon TR Fırsatları": 2,
+    "Technopat İndirim Köşesi": 12,
+    "İndirim Kaplanı": 2,
+    "Özel Fırsat": 2,
+    "Enes Özen": 2,
+    "Sıcak Fırsat": 2,
+    "Fırsat Paylaşım": 2,
+    "R10 Sıcak Fırsatlar": 15,
+    "ShiftDelete Sıcak Fırsatlar": 12
+  },
+  "categories": {
+    "Coupon": 3,
+    "Memory": 14,
+    "Other": 47,
+    "Phone": 1,
+    "GPU": 1
+  },
+  "topDeals": [
+    {
+      "title": "Sponsorlu İ&#231;erik: &#128293; LG StanbyME | 2.000 TL DONANIM FORUM ÖZEL İNDİRİM KODU &#11088;",
+      "url": "https://forum.donanimhaber.com/lg-stanbyme-2-teknoloji-ve-yasamin-mukemmel-uyumu--163142064",
+      "sourceName": "DonanımHaber Sıcak Fırsatlar",
+      "sourceType": "forum_html",
+      "sourceTrust": 0.82,
+      "price": 2000,
+      "currency": "TRY",
+      "category": "Coupon",
+      "postedAt": "2026-07-20T12:07:57.622Z",
+      "score": 62,
+      "rating": "İyi fırsat",
+      "reasons": [
+        "watchlist: kodu",
+        "coupon signal",
+        "price detected",
+        "source trust: 82%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/AmazonTRFirsat",
+      "sourceName": "Amazon TR Fırsatları",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.86,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:56.223Z",
+      "score": 38,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 86%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/AmazonTRFirsat/1",
+      "sourceName": "Amazon TR Fırsatları",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.86,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:56.223Z",
+      "score": 38,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 86%"
+      ]
+    },
+    {
+      "title": "World mobil ile oyun harcamalarında 300 TL iade",
+      "url": "https://www.technopat.net/sosyal/konu/world-mobil-ile-oyun-harcamalarinda-300-tl-iade.4026423/",
+      "sourceName": "Technopat İndirim Köşesi",
+      "sourceType": "rss",
+      "sourceTrust": 0.84,
+      "price": 300,
+      "currency": "TRY",
+      "category": "Other",
+      "postedAt": "2026-07-20T12:07:57.054Z",
+      "score": 38,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "coupon signal",
+        "price detected",
+        "source trust: 84%"
+      ]
+    },
+    {
+      "title": "World Mobil Steam 300 TL iade kampanyası",
+      "url": "https://www.technopat.net/sosyal/konu/world-mobil-steam-300-tl-iade-kampanyasi.4126504/",
+      "sourceName": "Technopat İndirim Köşesi",
+      "sourceType": "rss",
+      "sourceTrust": 0.84,
+      "price": 300,
+      "currency": "TRY",
+      "category": "Other",
+      "postedAt": "2026-07-20T12:07:57.054Z",
+      "score": 38,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "coupon signal",
+        "price detected",
+        "source trust: 84%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/indirimkaplani",
+      "sourceName": "İndirim Kaplanı",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.82,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:55.115Z",
+      "score": 37,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 82%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/indirimkaplani/4127",
+      "sourceName": "İndirim Kaplanı",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.82,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:55.115Z",
+      "score": 37,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 82%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/ozelfirsat",
+      "sourceName": "Özel Fırsat",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.78,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:55.705Z",
+      "score": 37,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 78%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/ozelfirsat/16597",
+      "sourceName": "Özel Fırsat",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.78,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:55.705Z",
+      "score": 37,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 78%"
+      ]
+    },
+    {
+      "title": "Telegram görsel fırsat paylaşımı",
+      "url": "https://t.me/enesozen",
+      "sourceName": "Enes Özen",
+      "sourceType": "telegram_public",
+      "sourceTrust": 0.78,
+      "price": null,
+      "currency": null,
+      "category": "Memory",
+      "postedAt": "2026-07-20T12:07:56.110Z",
+      "score": 37,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "watchlist: ram",
+        "source trust: 78%"
+      ]
+    }
+  ]
+}
