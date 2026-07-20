@@ -3,36 +3,105 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DealRadar</title>
+  <title>DealRadar — Fırsat Radarı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="logo">📡</span>
+      <span>DealRadar</span>
+    </a>
+    <nav>
+      <a href="https://github.com/furkankocaturk/dealradar" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="../docs/source-audit.md" target="_blank">Kaynaklar</a>
+      <button id="refreshBtn" type="button">Veriyi yenile</button>
+    </nav>
+  </header>
+
   <main>
     <section class="hero">
-      <div>
-        <p class="eyebrow">Telegram + Forum + Fiyat Takip</p>
-        <h1>DealRadar</h1>
-        <p class="subtitle">Public Telegram kanalları, forum fırsatları ve hedef fiyat listelerini tek panelde skorlayan fırsat radarı.</p>
+      <div class="hero-copy">
+        <div class="status-pill"><span></span> Telegram + Forum + RSS fırsat sinyalleri</div>
+        <h1>Fırsatları dağınık yerlerden topla, tek radarda skorla.</h1>
+        <p>DealRadar; public Telegram indirim kanallarını, forum/RSS akışlarını ve takip kelimelerini birleştirip en güçlü fırsatları görsel bir panelde öne çıkarır.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#deals">Fırsatlara bak</a>
+          <a class="secondary" href="https://github.com/furkankocaturk/dealradar" target="_blank" rel="noreferrer">Repo'yu aç</a>
+        </div>
       </div>
-      <div class="hero-card">
-        <span id="totalDeals">0</span>
-        <small>toplam sinyal</small>
-      </div>
+
+      <aside class="radar-card">
+        <div class="radar-ring">
+          <div class="sweep"></div>
+          <div class="dot d1"></div>
+          <div class="dot d2"></div>
+          <div class="dot d3"></div>
+          <strong id="radarHot">0</strong>
+          <small>sıcak sinyal</small>
+        </div>
+        <div class="radar-meta">
+          <span>Kaynak sağlığı</span>
+          <b id="healthText">yükleniyor</b>
+        </div>
+      </aside>
     </section>
 
     <section class="stats">
-      <article><strong id="hotDeals">0</strong><span>Sıcak fırsat</span></article>
-      <article><strong id="sourceCount">0</strong><span>Kaynak</span></article>
-      <article><strong id="categoryCount">0</strong><span>Kategori</span></article>
+      <article class="stat-card blue"><span>Toplam sinyal</span><strong id="totalDeals">0</strong><small>canlı kaynak + örnek veri</small></article>
+      <article class="stat-card yellow"><span>Sıcak fırsat</span><strong id="hotDeals">0</strong><small>60+ skor alanlar</small></article>
+      <article class="stat-card green"><span>Kaynak</span><strong id="sourceCount">0</strong><small>Telegram / forum / RSS</small></article>
+      <article class="stat-card purple"><span>Kategori</span><strong id="categoryCount">0</strong><small>otomatik sınıflandırma</small></article>
     </section>
 
-    <section class="toolbar">
-      <input id="search" placeholder="Ürün, kaynak veya kategori ara..." />
-      <select id="category"><option value="">Tüm kategoriler</option></select>
+    <section class="panel analytics-panel">
+      <div class="panel-head">
+        <div>
+          <p class="section-kicker">Canlı özet</p>
+          <h2>En güçlü kaynaklar ve kategoriler</h2>
+        </div>
+        <span id="generatedAt" class="mono">-</span>
+      </div>
+      <div class="analytics-grid">
+        <div>
+          <h3>Kaynak dağılımı</h3>
+          <div id="sourceBars" class="bars"></div>
+        </div>
+        <div>
+          <h3>Kategori dağılımı</h3>
+          <div id="categoryChips" class="chip-cloud"></div>
+        </div>
+      </div>
     </section>
 
-    <section id="deals" class="grid"></section>
+    <section class="filters panel">
+      <div>
+        <p class="section-kicker">Fırsat listesi</p>
+        <h2>Radar akışı</h2>
+      </div>
+      <div class="filter-controls">
+        <input id="search" placeholder="Ürün, kaynak veya kategori ara..." />
+        <select id="category"><option value="">Tüm kategoriler</option></select>
+        <select id="scoreFilter">
+          <option value="0">Tüm skorlar</option>
+          <option value="40">40+ izlenebilir</option>
+          <option value="60">60+ iyi fırsat</option>
+          <option value="80">80+ çok güçlü</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="deals" class="deal-grid"></section>
+    <section id="emptyState" class="empty hidden">Fırsat bulunamadı. Filtreyi değiştir veya veriyi yenile.</section>
   </main>
+
   <script src="app.js" type="module"></script>
 </body>
 </html>
