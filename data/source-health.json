@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-07-24T22:18:10.180Z",
+  "total": 15,
+  "ok": 12,
+  "warn": 0,
+  "fail": 0,
+  "disabled": 3,
+  "results": [
+    {
+      "id": "telegram-indirim-kaplani",
+      "name": "İndirim Kaplanı",
+      "type": "telegram_public",
+      "url": "https://t.me/s/indirimkaplani",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 455,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-onemli-firsatlar",
+      "name": "Önemli Fırsatlar",
+      "type": "telegram_public",
+      "url": "https://t.me/s/onemlifirsatlar",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 313,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-ozel-firsat",
+      "name": "Özel Fırsat",
+      "type": "telegram_public",
+      "url": "https://t.me/s/ozelfirsat",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 184,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-firsat-avcilari",
+      "name": "Fırsat Avcıları",
+      "type": "telegram_public",
+      "url": "https://t.me/s/firsatavcilari01",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 162,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-enes-ozen",
+      "name": "Enes Özen",
+      "type": "telegram_public",
+      "url": "https://t.me/s/enesozen",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 189,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-amazon-tr",
+      "name": "Amazon TR Fırsatları",
+      "type": "telegram_public",
+      "url": "https://t.me/s/AmazonTRFirsat",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 101,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-sicak-firsat",
+      "name": "Sıcak Fırsat",
+      "type": "telegram_public",
+      "url": "https://t.me/s/sicakfirsat",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 143,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-firsat-paylasim",
+      "name": "Fırsat Paylaşım",
+      "type": "telegram_public",
+      "url": "https://t.me/s/firsatpaylasim",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 160,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "telegram-indirim-gundemi",
+      "name": "İndirim Gündemi",
+      "type": "telegram_public",
+      "url": "https://t.me/s/indirim_gundemi",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 155,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "technopat-indirim",
+      "name": "Technopat İndirim Köşesi",
+      "type": "rss",
+      "url": "https://www.technopat.net/sosyal/bolum/indirim-kosesi.257/index.rss",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 172,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "shiftdelete-sicak",
+      "name": "ShiftDelete Sıcak Fırsatlar",
+      "type": "rss",
+      "url": "https://forum.shiftdelete.net/forums/sicak-firsatlar.233/index.rss",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 284,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "donanimhaber-sicak",
+      "name": "DonanımHaber Sıcak Fırsatlar",
+      "type": "forum_html",
+      "url": "https://forum.donanimhaber.com/sicak-firsatlar--f193",
+      "status": "tamam",
+      "httpStatus": 200,
+      "ms": 139,
+      "note": "erişilebilir"
+    },
+    {
+      "id": "r10-sicak",
+      "name": "R10 Sıcak Fırsatlar",
+      "type": "disabled",
+      "url": "https://www.r10.net/sicak-firsatlar/",
+      "status": "devre dışı",
+      "httpStatus": null,
+      "ms": 0,
+      "note": "disabled_403"
+    },
+    {
+      "id": "donanimarsivi-sicak",
+      "name": "DonanımArşivi Sıcak Fırsatlar",
+      "type": "disabled",
+      "url": "https://forum.donanimarsivi.com/forumlar/sicak-firsatlar.22/index.rss",
+      "status": "devre dışı",
+      "httpStatus": null,
+      "ms": 0,
+      "note": "404 nedeniyle devre dışı"
+    },
+    {
+      "id": "donanimhaber-fiyati-dusenler",
+      "name": "DH Fiyatı Düşenler",
+      "type": "disabled",
+      "url": "https://forum.donanimhaber.com/rss/forum/1118",
+      "status": "devre dışı",
+      "httpStatus": null,
+      "ms": 0,
+      "note": "404 nedeniyle devre dışı"
+    }
+  ]
+}

@@ -1,13 +1,57 @@
 [
-  {"keyword":"ekran kartı","targetPrice":14000,"category":"GPU"},
-  {"keyword":"monitör","targetPrice":8500,"category":"Monitor"},
-  {"keyword":"klavye","targetPrice":2500,"category":"Keyboard"},
-  {"keyword":"ram","targetPrice":3500,"category":"Memory"},
-  {"keyword":"priz","targetPrice":750,"category":"Home"},
-  {"keyword":"fiş","targetPrice":500,"category":"Home"},
-  {"keyword":"yemek","targetPrice":350,"category":"Food"},
-  {"keyword":"klozet","targetPrice":2500,"category":"Home"},
-  {"keyword":"koltuğu","targetPrice":3000,"category":"Home"},
-  {"keyword":"kodu","targetPrice":null,"category":"Coupon"},
-  {"keyword":"koduyla","targetPrice":null,"category":"Coupon"}
+  {
+    "keyword": "ekran kartı",
+    "targetPrice": 14000,
+    "category": "Ekran Kartı"
+  },
+  {
+    "keyword": "monitör",
+    "targetPrice": 8500,
+    "category": "Monitör"
+  },
+  {
+    "keyword": "klavye",
+    "targetPrice": 2500,
+    "category": "Klavye"
+  },
+  {
+    "keyword": "ram",
+    "targetPrice": 3500,
+    "category": "Bellek"
+  },
+  {
+    "keyword": "priz",
+    "targetPrice": 750,
+    "category": "Ev"
+  },
+  {
+    "keyword": "fiş",
+    "targetPrice": 500,
+    "category": "Ev"
+  },
+  {
+    "keyword": "yemek",
+    "targetPrice": 350,
+    "category": "Gıda"
+  },
+  {
+    "keyword": "klozet",
+    "targetPrice": 2500,
+    "category": "Ev"
+  },
+  {
+    "keyword": "koltuğu",
+    "targetPrice": 3000,
+    "category": "Ev"
+  },
+  {
+    "keyword": "kodu",
+    "targetPrice": null,
+    "category": "Kupon"
+  },
+  {
+    "keyword": "koduyla",
+    "targetPrice": null,
+    "category": "Kupon"
+  }
 ]

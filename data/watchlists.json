@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Ekran kartı hedefi",
+    "keywords": ["ekran kartı", "rx", "gpu"],
+    "excludeKeywords": ["ikinci el", "arızalı"],
+    "maxPrice": 15000,
+    "targetPrice": 14000,
+    "category": "Teknoloji",
+    "minScore": 75,
+    "alertsEnabled": true
+  },
+  {
+    "name": "27 inch monitör",
+    "keywords": ["monitör", "27", "ips"],
+    "excludeKeywords": ["kırık", "arızalı"],
+    "maxPrice": 5000,
+    "targetPrice": 8500,
+    "category": "Teknoloji",
+    "minScore": 70,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Mekanik klavye",
+    "keywords": ["klavye", "mekanik"],
+    "excludeKeywords": ["ikinci el"],
+    "maxPrice": 1500,
+    "targetPrice": 2500,
+    "category": "Teknoloji",
+    "minScore": 65,
+    "alertsEnabled": true
+  },
+  {
+    "name": "RAM hedefi",
+    "keywords": ["ram"],
+    "excludeKeywords": [],
+    "maxPrice": 3500,
+    "targetPrice": 3500,
+    "category": "Bellek",
+    "minScore": 0,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Priz hedefi",
+    "keywords": ["priz"],
+    "excludeKeywords": [],
+    "maxPrice": 750,
+    "targetPrice": 750,
+    "category": "Ev",
+    "minScore": 0,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Fiş hedefi",
+    "keywords": ["fiş"],
+    "excludeKeywords": [],
+    "maxPrice": 500,
+    "targetPrice": 500,
+    "category": "Ev",
+    "minScore": 0,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Yemek hedefi",
+    "keywords": ["yemek"],
+    "excludeKeywords": [],
+    "maxPrice": 350,
+    "targetPrice": 350,
+    "category": "Gıda",
+    "minScore": 0,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Klozet hedefi",
+    "keywords": ["klozet"],
+    "excludeKeywords": [],
+    "maxPrice": 2500,
+    "targetPrice": 2500,
+    "category": "Ev",
+    "minScore": 0,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Koltuk hedefi",
+    "keywords": ["koltuğu"],
+    "excludeKeywords": [],
+    "maxPrice": 3000,
+    "targetPrice": 3000,
+    "category": "Ev",
+    "minScore": 0,
+    "alertsEnabled": true
+  },
+  {
+    "name": "Kupon kodları",
+    "keywords": ["kodu", "koduyla"],
+    "excludeKeywords": [],
+    "maxPrice": null,
+    "targetPrice": null,
+    "category": "Kupon",
+    "minScore": 0,
+    "alertsEnabled": true
+  }
+]

@@ -1,105 +1,62 @@
-# DealRadar 📡
+# DealRadar
 
-**DealRadar** is a lightweight deal discovery and price alert dashboard that collects signals from public Telegram channels, forum/RSS feeds, and tracked product keywords.
+> English: DealRadar is a zero-dependency Node.js dashboard and CLI that collects, normalizes, and scores public deal signals from RSS feeds, forums, and public Telegram channels.
 
-It started from a real personal discount assistant prototype, but this repo is rebuilt cleanly for a portfolio-quality product structure: modular sources, scoring rules, sample data, dashboard, tests, and CI.
+Türkiye’de herkese açık RSS, forum ve Telegram kaynaklarında paylaşılan indirim sinyallerini aramak, sıralamak ve kaydetmek için yerel bir web panosu.
 
-## Why this exists
+## Başlatma
 
-Good deals are usually scattered across:
+Node.js 20 veya yenisi yeterlidir; dış paket kurulumu gerekmez.
 
-- Telegram discount channels
-- Forum hot-deal threads
-- RSS feeds
-- Coupon posts
-- Product price drops
+```powershell
+npm start
+```
 
-DealRadar normalizes those signals into one format, scores them, and shows the strongest opportunities in a simple web dashboard.
+Ardından `http://127.0.0.1:4173` adresini açın. Sunucu yalnızca bu bilgisayarda dinler.
 
-## Features
+## Panodaki özellikler
 
-- Public Telegram channel reader via `t.me/s/...`
-- RSS feed reader for forum categories
-- HTML fallback reader for forums without working RSS
-- Turkish lira price extraction
-- Watchlist keyword matching
-- Opportunity scoring
-- Static web dashboard
-- CLI report
-- GitHub Actions CI
+- Türkçe ürün, açıklama ve kaynak araması
+- Kategori ve en düşük skor filtreleri
+- Önerilen skor, paylaşım tarihi veya fiyat sıralaması
+- Fırsatları kaydedip aynı tarayıcıda daha sonra bulma
+- Büyük listede sayfalı gösterim
+- Fiyat, önceki fiyat, kupon ve sponsorlu olma sinyalleri
+- Veri kümesinin üretim tarihi ve örnek veri durumu
+- Küçük ekran ve klavye ile kullanım desteği
 
-## Source list
+Klavye kısayolları: `/` arama alanına geçer, `Esc` aramayı temizler.
 
-The initial source list was imported from an older local Antigravity discount bot. Broken RSS links were either fixed to working HTML pages or disabled with notes.
+## Veri ve kaynaklar
 
-See: [`docs/source-audit.md`](docs/source-audit.md)
+`data/deals.json` yerel veri kümesidir. Kayıtların eski paylaşım tarihleri korunmuştur. Bu nedenle eski bir kampanya hâlâ listede görünebilir; fiyat ve stok mağaza sayfasında doğrulanmalıdır.
 
-## Quick start
+`data/deals.json` ana fırsat veri kümesidir; `data/sample-deals.json` yalnızca ana küme boşsa yedek örnektir. `data/sources.json` kaynak envanterinin, `data/watchlists.json` takip kurallarının tek geçerli kaynağıdır. Pano API'si, CLI ve doğrulayıcı aynı `src/pipeline.js` akışında normalleştirme, puanlama ve yinelenen kayıt kontrolü yapar. Eski `data/watchlist.json` dosyası uyumluluk için bırakılmıştır ve çalışma akışında okunmaz.
 
-```bash
-npm test
+`fetch` yeni kayıtları ana veri kümesiyle birleştirir; kaynaklar yanıt vermezse mevcut kayıtları korur. Her fırsatın başlığı, kaynak bağlantısı ve varyant parametreleri tutulur. Sadece bilinen izleme parametreleri kanonik eşleşme adresinden çıkarılır. Toplama herkese açık RSS ve Telegram sayfaları içindir; özel hesap, oturum açma veya erişim engeli aşma kullanmaz.
+
+## Veri yenileme
+
+```powershell
+npm run fetch
+npm run health
+```
+
+`fetch` kaynaklardan yeniden veri toplar ve yerel JSON dosyalarını günceller; ağ erişimi ile kaynakların kullanılabilir olmasını gerektirir. `health` kaynak durumunu kontrol eder. Pano bu komutları kendiliğinden çalıştırmaz.
+
+## Kontroller
+
+```powershell
 npm run check
-npm run build:data
-npm run dashboard
+npm test
 ```
 
-Then open:
+## Proje düzeni
 
 ```text
-http://127.0.0.1:4173
+dashboard/   web arayüzü ve yerel sunucu
+src/        veri toplama, fiyat ve fırsat puanlama kodu
+data/       fırsat, örnek, kaynak ve takip verileri
+docs/       ürün, kaynak, güvenlik ve yol haritası notları
+tests/      Node.js yerleşik testleri
 ```
-
-If live source fetching is blocked by a site, the dashboard can still use the included sample data.
-
-## Scoring model
-
-Each deal gets a score from 0 to 100 using:
-
-- Watchlist keyword match
-- Target price hit or near-target price
-- Coupon/code signal
-- Price detection confidence
-- Source trust score
-
-Ratings:
-
-| Score | Rating |
-|---:|---|
-| 80-100 | Çok güçlü fırsat |
-| 60-79 | İyi fırsat |
-| 40-59 | İzlenebilir |
-| 0-39 | Zayıf sinyal |
-
-## Project structure
-
-```text
-dealradar/
-├─ data/
-│  ├─ sources.json
-│  ├─ watchlist.json
-│  └─ sample-deals.json
-├─ src/
-│  ├─ cli.js
-│  ├─ report.js
-│  ├─ score.js
-│  ├─ sources.js
-│  └─ utils.js
-├─ dashboard/
-│  ├─ index.html
-│  ├─ style.css
-│  ├─ app.js
-│  └─ server.js
-├─ tests/
-│  └─ price.test.js
-└─ docs/
-   ├─ source-audit.md
-   └─ roadmap.md
-```
-
-## Roadmap
-
-See: [`docs/roadmap.md`](docs/roadmap.md)
-
-## Disclaimer
-
-DealRadar only reads public web pages and public RSS-style sources. It does not include private Telegram sessions, user tokens, or scraped credentials.

@@ -1,131 +1,32 @@
-const dealsEl = document.querySelector('#deals');
-const emptyEl = document.querySelector('#emptyState');
-const searchEl = document.querySelector('#search');
-const categoryEl = document.querySelector('#category');
-const scoreFilterEl = document.querySelector('#scoreFilter');
-const refreshBtn = document.querySelector('#refreshBtn');
-
-let deals = await loadDeals();
-deals = normalizeScores(deals).sort((a, b) => (b.score || 0) - (a.score || 0));
-
-hydrateFilters();
-render();
-
-refreshBtn.addEventListener('click', () => location.reload());
-searchEl.addEventListener('input', render);
-categoryEl.addEventListener('change', render);
-scoreFilterEl.addEventListener('change', render);
-
-async function loadDeals() {
-  const candidates = ['/data/deals.json', '/data/sample-deals.json'];
-  for (const url of candidates) {
-    try {
-      const response = await fetch(url, { cache: 'no-store' });
-      if (!response.ok) continue;
-      const data = await response.json();
-      if (Array.isArray(data) && data.length) return data;
-    } catch {}
-  }
-  return [];
-}
-
-function normalizeScores(items) {
-  return items.map((deal) => {
-    const score = Number.isFinite(deal.score) ? deal.score : estimateScore(deal);
-    return { ...deal, score, rating: deal.rating || rating(score) };
-  });
-}
-
-function estimateScore(deal) {
-  let score = deal.price ? 25 : 8;
-  if (/kupon|kod|cashback|iade/i.test(deal.title || '')) score += 25;
-  if (/ekran kartı|monitör|monitor|ram|ssd|laptop|telefon/i.test(deal.title || '')) score += 20;
-  score += Math.round((deal.sourceTrust ?? 0.65) * 25);
-  return Math.min(100, score);
-}
-
-function rating(score) {
-  if (score >= 80) return 'Çok güçlü fırsat';
-  if (score >= 60) return 'İyi fırsat';
-  if (score >= 40) return 'İzlenebilir';
-  return 'Zayıf sinyal';
-}
-
-function hydrateFilters() {
-  for (const category of [...new Set(deals.map(d => d.category || 'Other'))].sort()) {
-    const option = document.createElement('option');
-    option.value = category;
-    option.textContent = category;
-    categoryEl.append(option);
-  }
-}
-
-function render() {
-  const q = searchEl.value.toLocaleLowerCase('tr-TR');
-  const cat = categoryEl.value;
-  const minScore = Number(scoreFilterEl.value || 0);
-  const filtered = deals.filter(deal => {
-    const haystack = `${deal.title} ${deal.sourceName} ${deal.category} ${deal.rating}`.toLocaleLowerCase('tr-TR');
-    return (!q || haystack.includes(q)) && (!cat || (deal.category || 'Other') === cat) && (deal.score || 0) >= minScore;
-  });
-
-  setText('#totalDeals', deals.length);
-  setText('#hotDeals', deals.filter(d => (d.score || 0) >= 60).length);
-  setText('#radarHot', deals.filter(d => (d.score || 0) >= 60).length);
-  setText('#sourceCount', new Set(deals.map(d => d.sourceName)).size);
-  setText('#categoryCount', new Set(deals.map(d => d.category || 'Other')).size);
-  setText('#generatedAt', new Date().toLocaleString('tr-TR'));
-  setText('#healthText', deals.length ? 'aktif' : 'veri yok');
-
-  renderBars('sourceBars', countBy(deals, d => d.sourceName || 'Unknown'));
-  renderChips('categoryChips', countBy(deals, d => d.category || 'Other'));
-
-  emptyEl.classList.toggle('hidden', filtered.length > 0);
-  dealsEl.innerHTML = filtered.slice(0, 48).map(dealCard).join('');
-}
-
-function dealCard(deal) {
-  const price = deal.price ? `${new Intl.NumberFormat('tr-TR').format(deal.price)} TL` : 'Fiyat algılanmadı';
-  const badgeClass = deal.score >= 80 ? 'hot' : deal.score >= 60 ? 'good' : '';
-  return `
-    <article class="deal-card">
-      <div class="deal-top">
-        <div>
-          <div class="badges"><span class="badge ${badgeClass}">${escapeHtml(deal.rating || 'Sinyal')}</span></div>
-          <h3>${escapeHtml(deal.title || 'Başlıksız fırsat')}</h3>
-        </div>
-        <div class="score">${Math.round(deal.score || 0)}</div>
-      </div>
-      <div class="badges">
-        <span class="badge">${escapeHtml(deal.category || 'Other')}</span>
-        <span class="badge">${escapeHtml(deal.sourceName || 'Unknown')}</span>
-        <span class="badge">${price}</span>
-      </div>
-      <a class="deal-link" href="${deal.url || '#'}" target="_blank" rel="noreferrer">Kaynağa git →</a>
-    </article>`;
-}
-
-function countBy(items, picker) {
-  return items.reduce((acc, item) => {
-    const key = picker(item);
-    acc[key] = (acc[key] || 0) + 1;
-    return acc;
-  }, {});
-}
-
-function renderBars(id, counts) {
-  const root = document.querySelector('#' + id);
-  const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 8);
-  const max = Math.max(...entries.map(([,v]) => v), 1);
-  root.innerHTML = entries.map(([name, value]) => `
-    <div class="bar"><span>${escapeHtml(name)}</span><div class="track"><div class="fill" style="width:${Math.max(8, value / max * 100)}%"></div></div><b>${value}</b></div>
-  `).join('');
-}
-
-function renderChips(id, counts) {
-  const root = document.querySelector('#' + id);
-  root.innerHTML = Object.entries(counts).sort((a,b) => b[1] - a[1]).map(([name, value]) => `<span class="chip">${escapeHtml(name)} · ${value}</span>`).join('');
-}
-
-function setText(selector, value) { document.querySelector(selector).textContent = value; }
-function escapeHtml(value = '') { return String(value).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
+const pageSize=20, searchEl=document.querySelector('#search'), categoryEl=document.querySelector('#category'), scoreFilterEl=document.querySelector('#scoreFilter'), sortOrderEl=document.querySelector('#sortOrder'), dealsListEl=document.querySelector('#dealsList'), emptyStateEl=document.querySelector('#emptyState'), loadMoreEl=document.querySelector('#loadMore'), dataStatusEl=document.querySelector('#dataStatus'), savedStorageKey='dealradar.saved.v1';
+let deals=[],saved=readSaved(),view='all',visibleLimit=pageSize,datasetGeneratedAt=null;
+await loadDeals();hydrateFilters();render();
+searchEl.addEventListener('input',resetAndRender);categoryEl.addEventListener('change',resetAndRender);scoreFilterEl.addEventListener('change',resetAndRender);sortOrderEl.addEventListener('change',resetAndRender);
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.view==='saved'?'saved':'all';document.querySelectorAll('[data-view]').forEach(option=>{const active=option===button;option.classList.toggle('is-active',active);option.setAttribute('aria-pressed',String(active));});resetAndRender();}));
+document.querySelector('#refreshBtn').addEventListener('click',loadDeals);document.querySelector('#clearFilters').addEventListener('click',clearFilters);document.querySelector('#emptyAction').addEventListener('click',clearFilters);loadMoreEl.addEventListener('click',()=>{visibleLimit+=pageSize;render();});
+dealsListEl.addEventListener('click',event=>{const button=event.target.closest('[data-save]');if(!button)return;const key=button.dataset.save;if(!key)return;if(saved.has(key))saved.delete(key);else saved.add(key);persistSaved();render();});
+document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!isTypingTarget(event.target)){event.preventDefault();searchEl.focus();}if(event.key==='Escape'&&document.activeElement===searchEl&&searchEl.value){searchEl.value='';resetAndRender();}});
+async function loadDeals(){dataStatusEl.textContent='Veri yükleniyor';document.querySelector('#refreshBtn').disabled=true;try{const response=await fetch('/api/deals',{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const payload=await response.json();if(!Array.isArray(payload.deals))throw new Error('Fırsat listesi okunamadı');deals=payload.deals.map(normalizeDeal).sort((a,b)=>b.score-a.score);datasetGeneratedAt=payload.generatedAt||latestDate(deals);dataStatusEl.textContent=payload.source==='sample'?'Örnek veri':'Yerel veri';hydrateFilters();resetAndRender();}catch(error){deals=[];datasetGeneratedAt=null;dataStatusEl.textContent='Veri okunamadı';showDataError(error);}finally{document.querySelector('#refreshBtn').disabled=false;}}
+function normalizeDeal(deal,index){const price=Number(deal.price),scoreValue=Number(deal.score),score=Number.isFinite(scoreValue)?Math.max(0,Math.min(100,scoreValue)):0,postedAt=validDate(deal.postedAt),rawUrl=safeExternalUrl(deal.url),title=decodeEntities(deal.title||'Başlıksız fırsat'),key=String(deal.id||rawUrl||`${title.toLocaleLowerCase('tr-TR')}|${Number.isFinite(price)?price:''}|${deal.sourceName||''}|${index}`);return{key,title,description:decodeEntities(deal.description||''),url:rawUrl,sourceName:decodeEntities(deal.sourceName||'Bilinmeyen kaynak'),category:translateCategory(deal.category||'Diğer'),postedAt,price:Number.isFinite(price)&&price>0?price:null,regularPrice:Number.isFinite(Number(deal.regularPrice))&&Number(deal.regularPrice)>0?Number(deal.regularPrice):null,currency:String(deal.currency||'TRY'),score,label:scoreLabel(score),sponsored:Boolean(deal.sponsored||/sponsor|affiliate|reklam|işbirliği/i.test(`${deal.title||''} ${deal.description||''}`)),coupon:/kupon|indirim kodu|koduyla|kupon kodu/i.test(`${deal.title||''} ${deal.description||''}`),sourceCount:Math.max(1,Number(deal.sourceCount)||1)};}
+function hydrateFilters(){const selected=categoryEl.value,categories=[...new Set(deals.map(deal=>deal.category))].sort((a,b)=>a.localeCompare(b,'tr'));categoryEl.replaceChildren(new Option('Tüm kategoriler',''));for(const category of categories)categoryEl.add(new Option(category,category));if(categories.includes(selected))categoryEl.value=selected;}
+function resetAndRender(){visibleLimit=pageSize;render();}
+function render(){const query=searchEl.value.trim().toLocaleLowerCase('tr-TR'),category=categoryEl.value,minimumScore=Number(scoreFilterEl.value||0),filtered=deals.filter(deal=>{const matchesView=view!=='saved'||saved.has(deal.key),haystack=`${deal.title} ${deal.sourceName} ${deal.category} ${deal.description}`.toLocaleLowerCase('tr-TR');return matchesView&&(!query||haystack.includes(query))&&(!category||deal.category===category)&&deal.score>=minimumScore;});filtered.sort(compareDeals(sortOrderEl.value));
+const sources=new Set(deals.map(deal=>deal.sourceName));document.querySelector('#totalDeals').textContent=formatNumber(deals.length);document.querySelector('#hotDeals').textContent=formatNumber(deals.filter(deal=>deal.score>=60).length);document.querySelector('#sourceCount').textContent=formatNumber(sources.size);document.querySelector('#savedCount').textContent=formatNumber(saved.size);document.querySelector('#savedTabCount').textContent=formatNumber(saved.size);document.querySelector('#allCount').textContent=formatNumber(deals.length);document.querySelector('#resultCount').textContent=`${formatNumber(filtered.length)} sonuç`;document.querySelector('#datasetDate').textContent=datasetGeneratedAt?`Kaynak veri: ${formatDate(datasetGeneratedAt)}`:'Veri tarihi bilinmiyor';
+const shown=filtered.slice(0,visibleLimit);dealsListEl.innerHTML=shown.map(dealCard).join('');emptyStateEl.hidden=filtered.length>0;loadMoreEl.hidden=filtered.length<=visibleLimit;if(!filtered.length){const savedEmpty=view==='saved';document.querySelector('#emptyTitle').textContent=savedEmpty?'Henüz fırsat kaydetmediniz':'Fırsat bulunamadı';document.querySelector('#emptyMessage').textContent=savedEmpty?'Beğendiğiniz bir fırsattaki yer imi düğmesiyle buraya ekleyin.':'Arama veya filtreleri değiştirip tekrar deneyin.';document.querySelector('#emptyAction').hidden=savedEmpty&&!query&&!category&&minimumScore===0;}}
+function dealCard(deal){const price=deal.price?formatPrice(deal.price,deal.currency):null,oldPrice=deal.regularPrice&&deal.regularPrice>(deal.price||0)?`<span class="deal-tag">Önce ${escapeHtml(formatPrice(deal.regularPrice,deal.currency))}</span>`:'',age=relativeDate(deal.postedAt),savedState=saved.has(deal.key),safeKey=escapeHtml(deal.key),description=deal.description?`<p class="deal-description">${escapeHtml(deal.description)}</p>`:'',coupon=deal.coupon?'<span class="deal-tag coupon">Kupon sinyali</span>':'',sponsor=deal.sponsored?'<span class="deal-tag">Sponsorlu olabilir</span>':'',multi=deal.sourceCount>1?`<span class="deal-tag">${deal.sourceCount} kaynak</span>`:'',link=deal.url?`<a class="source-link" href="${escapeHtml(deal.url)}" target="_blank" rel="noopener noreferrer nofollow ugc" aria-label="${escapeHtml(deal.sourceName)} kaynağını yeni sekmede aç">Kaynağa git ↗</a>`:'<span class="deal-tag">Bağlantı yok</span>';
+return `<article class="deal-card"><div class="deal-main"><div class="deal-meta"><span class="category-tag">${escapeHtml(deal.category)}</span><span class="meta-separator" aria-hidden="true">·</span><span class="source-name" title="${escapeHtml(deal.sourceName)}">${escapeHtml(deal.sourceName)}</span><span class="meta-separator" aria-hidden="true">·</span><time class="posted-at" datetime="${deal.postedAt?escapeHtml(deal.postedAt.toISOString()):''}">${escapeHtml(age)}</time></div><h3>${escapeHtml(deal.title)}</h3>${description}<div class="deal-tags">${oldPrice}${coupon}${sponsor}${multi}</div></div><div class="deal-side"><div>${price?`<div class="price">${escapeHtml(price)}</div>`:'<div class="price price-missing">Fiyat belirtilmemiş</div>'}</div><div class="score-wrap" title="Fırsat puanı; kesin fiyat doğrulaması değildir"><span class="score">${Math.round(deal.score)}</span><span class="score-label">${escapeHtml(deal.label)}</span></div><div class="card-actions">${link}<button class="save-button" type="button" data-save="${safeKey}" aria-pressed="${savedState}" aria-label="${savedState?'Kaydedilenlerden çıkar':'Fırsatı kaydet'}: ${escapeHtml(deal.title)}" title="${savedState?'Kaydedilenlerden çıkar':'Fırsatı kaydet'}"><svg viewBox="0 0 24 24" fill="${savedState?'currentColor':'none'}" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.6L6 21V4.75Z"/></svg></button></div></div></article>`;}
+function compareDeals(order){if(order==='newest')return(a,b)=>(b.postedAt?.getTime()||0)-(a.postedAt?.getTime()||0)||b.score-a.score;if(order==='price')return(a,b)=>(a.price??Number.MAX_SAFE_INTEGER)-(b.price??Number.MAX_SAFE_INTEGER)||b.score-a.score;return(a,b)=>b.score-a.score||(b.postedAt?.getTime()||0)-(a.postedAt?.getTime()||0);}
+function showDataError(error){dealsListEl.replaceChildren();emptyStateEl.hidden=false;document.querySelector('#emptyTitle').textContent='Fırsat verisi yüklenemedi';document.querySelector('#emptyMessage').textContent='Yerel sunucuyu kontrol edip yeniden deneyin.';document.querySelector('#emptyAction').hidden=true;loadMoreEl.hidden=true;document.querySelector('#resultCount').textContent='Veri yok';console.warn('DealRadar local data could not be loaded:',error);}
+function clearFilters(){searchEl.value='';categoryEl.value='';scoreFilterEl.value='0';sortOrderEl.value='score';if(view==='saved'&&!saved.size)view='all';document.querySelectorAll('[data-view]').forEach(button=>{const active=button.dataset.view===view;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});resetAndRender();}
+function readSaved(){try{const value=JSON.parse(localStorage.getItem(savedStorageKey)||'[]');return new Set(Array.isArray(value)?value.filter(item=>typeof item==='string').slice(0,2000):[]);}catch{return new Set();}}
+function persistSaved(){try{localStorage.setItem(savedStorageKey,JSON.stringify([...saved]));}catch{dataStatusEl.textContent='Kaydetme alanı dolu';}}
+function safeExternalUrl(value){try{const url=new URL(String(value));if(!['https:','http:'].includes(url.protocol)||!url.hostname||url.username||url.password)return null;if(['localhost','127.0.0.1','::1'].includes(url.hostname.toLowerCase()))return null;return url.href;}catch{return null;}}
+function translateCategory(value){const labels={other:'Diğer',memory:'Bellek',monitor:'Monitör',keyboard:'Klavye',coupon:'Kupon',home:'Ev',food:'Gıda',technology:'Teknoloji',gpu:'Ekran kartı'};return labels[String(value).toLowerCase()]||String(value);}
+function decodeEntities(value){return String(value).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');}
+function validDate(value){if(!value)return null;const date=new Date(value);return Number.isNaN(date.getTime())?null:date;}
+function latestDate(items){return items.reduce((latest,deal)=>deal.postedAt&&(!latest||deal.postedAt>latest)?deal.postedAt:latest,null);}
+function relativeDate(date){if(!date)return'Tarih bilinmiyor';const days=Math.floor((Date.now()-date.getTime())/86400000);if(days<0)return'Yakın zamanda';if(days===0)return'Bugün';if(days===1)return'Dün';if(days<30)return`${days} gün önce`;if(days<365)return`${Math.floor(days/30)} ay önce`;return`${Math.floor(days/365)} yıl önce`;}
+function formatDate(value){const date=validDate(value);return date?new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'short',year:'numeric'}).format(date):'bilinmiyor';}
+function formatPrice(value,currency){try{return new Intl.NumberFormat('tr-TR',{style:'currency',currency:currency||'TRY',maximumFractionDigits:2}).format(value);}catch{return`${formatNumber(value)} TL`;}}
+function formatNumber(value){return new Intl.NumberFormat('tr-TR').format(value);}function scoreLabel(score){return score>=80?'Güçlü sinyal':score>=60?'İyi sinyal':score>=40?'İzlenebilir':'Zayıf sinyal';}
+function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}function isTypingTarget(target){return target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName));}

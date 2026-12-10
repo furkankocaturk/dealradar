@@ -1,6 +1,6 @@
-# Source audit
+# Kaynak denetimi
 
-DealRadar kaynak listesi eski Antigravity `discount_bot/data.json` dosyasından alındı. Gizli anahtarlar, bot tokenları ve kullanıcıya özel `.env` bilgileri taşınmadı.
+Fırsat Radarı kaynak listesi önceki yerel fırsat botu prototipinden alındı. Gizli anahtarlar, bot tokenları ve kullanıcıya özel `.env` bilgileri taşınmadı.
 
 ## Aktif taşınan Telegram kaynakları
 
@@ -18,6 +18,7 @@ DealRadar kaynak listesi eski Antigravity `discount_bot/data.json` dosyasından 
 
 - https://www.technopat.net/sosyal/bolum/indirim-kosesi.257/index.rss
 - https://forum.shiftdelete.net/forums/sicak-firsatlar.233/index.rss
+- https://forum.donanimhaber.com/sicak-firsatlar--f193
 
 ## Düzeltilen bozuk kaynaklar
 
@@ -28,5 +29,6 @@ DealRadar kaynak listesi eski Antigravity `discount_bot/data.json` dosyasından 
 
 - `https://forum.donanimarsivi.com/forumlar/sicak-firsatlar.22/index.rss` HTTP 404 döndürüyor.
 - `https://forum.donanimhaber.com/rss/forum/1118` HTTP 404 döndürüyor.
+- `https://www.r10.net/sicak-firsatlar/` erişim engeli nedeniyle devre dışı bırakıldı.
 
-Bu kaynaklar silinmedi; `data/sources.json` içinde `disabled` olarak tutuldu. Böylece ileride doğru yeni URL bulunursa tekrar aktif edilebilir.
+Bu kaynaklar silinmedi; `data/sources.json` içinde `disabled` olarak tutuldu. Böylece ileride yeni ve erişilebilir bir URL bulunursa tekrar aktif edilebilir.

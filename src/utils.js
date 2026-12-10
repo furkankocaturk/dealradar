@@ -9,15 +9,17 @@ export async function writeJson(path, data) {
 }
 
 export function stripHtml(value = '') {
+  const decodeEntity = (entity) => {
+    if (/^#x[0-9a-f]+$/i.test(entity)) return String.fromCodePoint(Number.parseInt(entity.slice(2), 16));
+    if (/^#\d+$/.test(entity)) return String.fromCodePoint(Number.parseInt(entity.slice(1), 10));
+    return ({ amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }[entity.toLowerCase()]) || `&${entity};`;
+  };
+
   return value
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+    .replace(/&([a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g, (_, entity) => decodeEntity(entity))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -44,12 +46,12 @@ export function inferCategory(text = '', watchlist = []) {
   const lower = text.toLocaleLowerCase('tr-TR');
   const matched = watchlist.find(item => lower.includes(item.keyword.toLocaleLowerCase('tr-TR')));
   if (matched) return matched.category;
-  if (/kupon|kod|indirim kodu/i.test(text)) return 'Coupon';
-  if (/monitör|monitor|oled|ips|hz/i.test(text)) return 'Monitor';
-  if (/ekran kartı|gpu|rtx|radeon|rx\s?\d/i.test(text)) return 'GPU';
-  if (/telefon|galaxy|iphone|xiaomi/i.test(text)) return 'Phone';
-  if (/laptop|notebook/i.test(text)) return 'Laptop';
-  return 'Other';
+  if (/kupon|kod|indirim kodu/i.test(text)) return 'Kupon';
+  if (/monitör|monitor|oled|ips|hz/i.test(text)) return 'Monitör';
+  if (/ekran kartı|gpu|rtx|radeon|rx\s?\d/i.test(text)) return 'Ekran Kartı';
+  if (/telefon|galaxy|iphone|xiaomi/i.test(text)) return 'Telefon';
+  if (/laptop|notebook/i.test(text)) return 'Dizüstü';
+  return 'Diğer';
 }
 
 export function dedupeDeals(deals) {

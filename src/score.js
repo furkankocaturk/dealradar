@@ -6,29 +6,29 @@ export function scoreDeal(deal, watchlist = []) {
 
   if (watch) {
     score += 25;
-    reasons.push(`watchlist: ${watch.keyword}`);
+    reasons.push(`takip kelimesi: ${watch.keyword}`);
   }
 
   if (deal.price && watch?.targetPrice && deal.price <= watch.targetPrice) {
     score += 35;
-    reasons.push(`target hit: ${deal.price} <= ${watch.targetPrice}`);
+    reasons.push(`hedefe ulaştı: ${deal.price} <= ${watch.targetPrice}`);
   } else if (deal.price && watch?.targetPrice) {
     const distance = (deal.price - watch.targetPrice) / watch.targetPrice;
-    if (distance <= 0.15) { score += 18; reasons.push('near target price'); }
+    if (distance <= 0.15) { score += 18; reasons.push('hedefe yakın fiyat'); }
   }
 
   if (/kupon|kod|koduyla|cashback|iade/i.test(deal.title)) {
     score += 15;
-    reasons.push('coupon signal');
+    reasons.push('kupon sinyali');
   }
 
   if (deal.price) {
     score += 10;
-    reasons.push('price detected');
+    reasons.push('fiyat algılandı');
   }
 
   score += Math.round((deal.sourceTrust ?? 0.5) * 15);
-  reasons.push(`source trust: ${Math.round((deal.sourceTrust ?? 0.5) * 100)}%`);
+  reasons.push(`kaynak güveni: ${Math.round((deal.sourceTrust ?? 0.5) * 100)}%`);
 
   const capped = Math.max(0, Math.min(100, score));
   return { ...deal, score: capped, rating: rating(capped), reasons };

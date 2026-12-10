@@ -3,105 +3,60 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DealRadar — Fırsat Radarı</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#141713" />
+  <meta name="description" content="Herkese açık fırsat kaynaklarını tek listede ara ve takip et." />
+  <title>DealRadar — Fırsat akışı</title>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-grid"></div>
-
   <header class="topbar">
-    <a class="brand" href="/">
-      <span class="logo">📡</span>
+    <a class="brand" href="/" aria-label="DealRadar ana sayfa">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7v7M7 10.5h7"/></svg></span>
       <span>DealRadar</span>
     </a>
-    <nav>
-      <a href="https://github.com/furkankocaturk/dealradar" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="../docs/source-audit.md" target="_blank">Kaynaklar</a>
-      <button id="refreshBtn" type="button">Veriyi yenile</button>
-    </nav>
+    <div class="topbar-end">
+      <span class="local-note"><span class="status-dot"></span> Yerel pano</span>
+      <button id="refreshBtn" class="button button-quiet" type="button">Veriyi yenile</button>
+    </div>
   </header>
-
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="status-pill"><span></span> Telegram + Forum + RSS fırsat sinyalleri</div>
-        <h1>Fırsatları dağınık yerlerden topla, tek radarda skorla.</h1>
-        <p>DealRadar; public Telegram indirim kanallarını, forum/RSS akışlarını ve takip kelimelerini birleştirip en güçlü fırsatları görsel bir panelde öne çıkarır.</p>
-        <div class="hero-actions">
-          <a class="primary" href="#deals">Fırsatlara bak</a>
-          <a class="secondary" href="https://github.com/furkankocaturk/dealradar" target="_blank" rel="noreferrer">Repo'yu aç</a>
-        </div>
-      </div>
-
-      <aside class="radar-card">
-        <div class="radar-ring">
-          <div class="sweep"></div>
-          <div class="dot d1"></div>
-          <div class="dot d2"></div>
-          <div class="dot d3"></div>
-          <strong id="radarHot">0</strong>
-          <small>sıcak sinyal</small>
-        </div>
-        <div class="radar-meta">
-          <span>Kaynak sağlığı</span>
-          <b id="healthText">yükleniyor</b>
-        </div>
-      </aside>
-    </section>
-
-    <section class="stats">
-      <article class="stat-card blue"><span>Toplam sinyal</span><strong id="totalDeals">0</strong><small>canlı kaynak + örnek veri</small></article>
-      <article class="stat-card yellow"><span>Sıcak fırsat</span><strong id="hotDeals">0</strong><small>60+ skor alanlar</small></article>
-      <article class="stat-card green"><span>Kaynak</span><strong id="sourceCount">0</strong><small>Telegram / forum / RSS</small></article>
-      <article class="stat-card purple"><span>Kategori</span><strong id="categoryCount">0</strong><small>otomatik sınıflandırma</small></article>
-    </section>
-
-    <section class="panel analytics-panel">
-      <div class="panel-head">
-        <div>
-          <p class="section-kicker">Canlı özet</p>
-          <h2>En güçlü kaynaklar ve kategoriler</h2>
-        </div>
-        <span id="generatedAt" class="mono">-</span>
-      </div>
-      <div class="analytics-grid">
-        <div>
-          <h3>Kaynak dağılımı</h3>
-          <div id="sourceBars" class="bars"></div>
-        </div>
-        <div>
-          <h3>Kategori dağılımı</h3>
-          <div id="categoryChips" class="chip-cloud"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="filters panel">
+    <section class="page-heading" aria-labelledby="pageTitle">
       <div>
-        <p class="section-kicker">Fırsat listesi</p>
-        <h2>Radar akışı</h2>
+        <p class="eyebrow">Fırsat radarı <span aria-hidden="true">/</span> Genel bakış</p>
+        <h1 id="pageTitle">Fırsat akışı</h1>
+        <p class="lede">Açık kaynaklardan toplanan kampanya sinyallerini tek listede ara ve takip et.</p>
       </div>
-      <div class="filter-controls">
-        <input id="search" placeholder="Ürün, kaynak veya kategori ara..." />
-        <select id="category"><option value="">Tüm kategoriler</option></select>
-        <select id="scoreFilter">
-          <option value="0">Tüm skorlar</option>
-          <option value="40">40+ izlenebilir</option>
-          <option value="60">60+ iyi fırsat</option>
-          <option value="80">80+ çok güçlü</option>
-        </select>
-      </div>
+      <a class="button button-primary" href="#deals">Fırsatları incele <span aria-hidden="true">↓</span></a>
     </section>
-
-    <section id="deals" class="deal-grid"></section>
-    <section id="emptyState" class="empty hidden">Fırsat bulunamadı. Filtreyi değiştir veya veriyi yenile.</section>
+    <section class="metrics" aria-label="Fırsat özeti">
+      <article class="metric-card metric-featured"><span class="metric-label">Toplam fırsat</span><strong id="totalDeals" class="metric-value">—</strong><span id="datasetDate" class="metric-note">Veri tarihi bekleniyor</span></article>
+      <article class="metric-card"><span class="metric-label">İyi sinyal</span><strong id="hotDeals" class="metric-value">—</strong><span class="metric-note">Skor 60 ve üzeri</span></article>
+      <article class="metric-card"><span class="metric-label">Kaynak</span><strong id="sourceCount" class="metric-value">—</strong><span class="metric-note">Fırsatlarda görülen</span></article>
+      <article class="metric-card"><span class="metric-label">Kaydedilen</span><strong id="savedCount" class="metric-value">0</strong><span class="metric-note">Bu tarayıcıda saklanır</span></article>
+    </section>
+    <section class="insight-strip" aria-label="Veri bilgilendirmesi">
+      <span class="info-mark" aria-hidden="true">i</span>
+      <p><strong>Fiyat ve stok değişebilir.</strong> Satın almadan önce kaynak sayfasında doğrulayın. Paylaşım tarihi eski olan kayıtlar güncel olmayabilir.</p>
+      <span id="dataStatus" class="data-status" role="status" aria-live="polite">Veri yükleniyor</span>
+    </section>
+    <section id="deals" class="deals-section" aria-labelledby="dealsTitle">
+      <div class="section-heading"><div><p class="eyebrow">Takip et ve karşılaştır</p><h2 id="dealsTitle">Fırsatlar</h2></div><span id="resultCount" class="result-count" aria-live="polite">—</span></div>
+      <div class="toolbar">
+        <label class="search-field" for="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg><input id="search" type="search" placeholder="Ürün veya kaynak ara" autocomplete="off" /><kbd>/</kbd></label>
+        <label class="select-field"><span class="sr-only">Kategori</span><select id="category"><option value="">Tüm kategoriler</option></select></label>
+        <label class="select-field"><span class="sr-only">En düşük skor</span><select id="scoreFilter"><option value="0">Tüm skorlar</option><option value="40">40 ve üzeri</option><option value="60">60 ve üzeri</option><option value="80">80 ve üzeri</option></select></label>
+        <label class="select-field"><span class="sr-only">Sıralama</span><select id="sortOrder"><option value="score">Önerilen</option><option value="newest">En yeni paylaşım</option><option value="price">En düşük fiyat</option></select></label>
+      </div>
+      <div class="list-toolbar">
+        <div class="view-switch" role="group" aria-label="Fırsat görünümü"><button class="view-option is-active" type="button" data-view="all" aria-pressed="true">Tümü <span id="allCount">0</span></button><button class="view-option" type="button" data-view="saved" aria-pressed="false">Kaydedilenler <span id="savedTabCount">0</span></button></div>
+        <button id="clearFilters" class="text-button" type="button">Filtreleri temizle</button>
+      </div>
+      <div id="dealsList" class="deal-list" aria-live="polite"></div>
+      <section id="emptyState" class="empty-state" hidden><span class="empty-mark" aria-hidden="true">⌕</span><h3 id="emptyTitle">Fırsat bulunamadı</h3><p id="emptyMessage">Arama veya filtreleri değiştirip tekrar deneyin.</p><button id="emptyAction" class="button button-quiet" type="button">Filtreleri temizle</button></section>
+      <button id="loadMore" class="button button-more" type="button" hidden>Daha fazla göster</button>
+    </section>
+    <footer class="page-footer"><p>DealRadar fırsatları bulmanıza yardımcı olur. Satın alma öncesinde fiyatı, satıcıyı, kargoyu ve stok bilgisini mağazada kontrol edin.</p><a href="/source-audit" target="_blank" rel="noopener noreferrer">Kaynak notları</a></footer>
   </main>
-
-  <script src="app.js" type="module"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

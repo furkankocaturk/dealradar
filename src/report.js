@@ -1,6 +1,6 @@
 export function buildSummary(deals) {
-  const bySource = Object.groupBy(deals, deal => deal.sourceName || 'Unknown');
-  const byCategory = Object.groupBy(deals, deal => deal.category || 'Other');
+  const bySource = Object.groupBy(deals, deal => deal.sourceName || 'Bilinmiyor');
+  const byCategory = Object.groupBy(deals, deal => deal.category || 'Diğer');
   return {
     generatedAt: new Date().toISOString(),
     totalDeals: deals.length,
@@ -12,12 +12,17 @@ export function buildSummary(deals) {
 }
 
 export function printReport(summary) {
-  console.log(`DealRadar report - ${summary.generatedAt}`);
-  console.log(`Total deals: ${summary.totalDeals}`);
-  console.log(`Hot deals: ${summary.hotDeals}`);
-  console.log('\nTop deals:');
+  console.log(`Fırsat Radarı raporu - ${summary.generatedAt}`);
+  console.log(`Toplam fırsat: ${summary.totalDeals}`);
+  console.log(`Sıcak fırsat: ${summary.hotDeals}`);
+  console.log('\nEn iyi fırsatlar:');
   for (const deal of summary.topDeals) {
     console.log(`- [${deal.score}/100] ${deal.title}`);
-    console.log(`  ${deal.sourceName} | ${deal.price ? deal.price + ' TRY' : 'price n/a'} | ${deal.url}`);
+    console.log(`  ${deal.sourceName} | ${deal.price ? deal.price + ' TL' : 'fiyat yok'} | ${deal.url}`);
+    if (Array.isArray(deal.reasons) && deal.reasons.length) {
+      for (const reason of deal.reasons) {
+        console.log(`  · ${reason}`);
+      }
+    }
   }
 }

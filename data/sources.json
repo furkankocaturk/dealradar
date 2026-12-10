@@ -11,7 +11,8 @@
   {"id":"technopat-indirim","type":"rss","name":"Technopat İndirim Köşesi","url":"https://www.technopat.net/sosyal/bolum/indirim-kosesi.257/index.rss","health":"active","trust":0.84},
   {"id":"shiftdelete-sicak","type":"rss","name":"ShiftDelete Sıcak Fırsatlar","url":"https://forum.shiftdelete.net/forums/sicak-firsatlar.233/index.rss","health":"active","trust":0.68},
   {"id":"donanimhaber-sicak","type":"forum_html","name":"DonanımHaber Sıcak Fırsatlar","url":"https://forum.donanimhaber.com/sicak-firsatlar--f193","health":"fixed_from_broken_rss","replaces":"https://forum.donanimhaber.com/rss/forum/193","trust":0.82},
-  {"id":"r10-sicak","type":"forum_html","name":"R10 Sıcak Fırsatlar","url":"https://www.r10.net/sicak-firsatlar/","health":"fixed_from_broken_rss","replaces":"https://www.r10.net/external.php?type=RSS2&forumids=354","trust":0.7},
+  {"id":"r10-sicak","type":"disabled","name":"R10 Sıcak Fırsatlar","url":"https://www.r10.net/sicak-firsatlar/","health":"disabled_403","trust":0.7},
   {"id":"donanimarsivi-sicak","type":"disabled","name":"DonanımArşivi Sıcak Fırsatlar","url":"https://forum.donanimarsivi.com/forumlar/sicak-firsatlar.22/index.rss","health":"disabled_404","trust":0.0},
-  {"id":"donanimhaber-fiyati-dusenler","type":"disabled","name":"DH Fiyatı Düşenler","url":"https://forum.donanimhaber.com/rss/forum/1118","health":"disabled_404","trust":0.0}
+  {"id":"donanimhaber-fiyati-dusenler","type":"disabled","name":"DH Fiyatı Düşenler","url":"https://forum.donanimhaber.com/rss/forum/1118","health":"disabled_404","trust":0.0},
+  {"id":"rss-donanimhaber-sicak-eski","type":"disabled","name":"DH Sıcak Fırsatlar (eski RSS)","url":"https://forum.donanimhaber.com/rss/forum/193","health":"disabled_404","trust":0.7,"note":"Eski kaynak listesinden korundu; 404 verdiği için devre dışı. Yeni forum kaynağı ayrı kayıttır."}
 ]

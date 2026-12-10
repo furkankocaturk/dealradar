@@ -1,44 +1,66 @@
 {
-  "generatedAt": "2026-07-20T12:07:58.532Z",
-  "totalDeals": 66,
+  "generatedAt": "2026-07-24T22:18:05.963Z",
+  "totalDeals": 81,
   "hotDeals": 1,
   "sources": {
-    "DonanımHaber Sıcak Fırsatlar": 15,
+    "DonanımHaber Sıcak Fırsatlar": 16,
+    "Technopat İndirim Köşesi": 23,
     "Amazon TR Fırsatları": 2,
-    "Technopat İndirim Köşesi": 12,
-    "İndirim Kaplanı": 2,
-    "Özel Fırsat": 2,
-    "Enes Özen": 2,
+    "İndirim Kaplanı": 3,
+    "Özel Fırsat": 3,
+    "Enes Özen": 3,
     "Sıcak Fırsat": 2,
     "Fırsat Paylaşım": 2,
-    "R10 Sıcak Fırsatlar": 15,
-    "ShiftDelete Sıcak Fırsatlar": 12
+    "ShiftDelete Sıcak Fırsatlar": 12,
+    "R10 Sıcak Fırsatlar": 15
   },
   "categories": {
-    "Coupon": 3,
-    "Memory": 14,
-    "Other": 47,
+    "Kupon": 2,
+    "Klavye": 2,
+    "Bellek": 13,
+    "Diğer": 34,
+    "Other": 23,
+    "Memory": 4,
+    "Coupon": 1,
     "Phone": 1,
     "GPU": 1
   },
   "topDeals": [
     {
-      "title": "Sponsorlu İ&#231;erik: &#128293; LG StanbyME | 2.000 TL DONANIM FORUM ÖZEL İNDİRİM KODU &#11088;",
+      "title": "Sponsorlu İçerik: 🔥 LG StanbyME | 2.000 TL DONANIM FORUM ÖZEL İNDİRİM KODU ⭐",
       "url": "https://forum.donanimhaber.com/lg-stanbyme-2-teknoloji-ve-yasamin-mukemmel-uyumu--163142064",
       "sourceName": "DonanımHaber Sıcak Fırsatlar",
       "sourceType": "forum_html",
       "sourceTrust": 0.82,
       "price": 2000,
       "currency": "TRY",
-      "category": "Coupon",
-      "postedAt": "2026-07-20T12:07:57.622Z",
+      "category": "Kupon",
+      "postedAt": "2026-07-24T22:18:05.960Z",
       "score": 62,
       "rating": "İyi fırsat",
       "reasons": [
-        "watchlist: kodu",
-        "coupon signal",
-        "price detected",
-        "source trust: 82%"
+        "takip kelimesi: kodu",
+        "kupon sinyali",
+        "fiyat algılandı",
+        "kaynak güveni: 82%"
+      ]
+    },
+    {
+      "title": "MCHOSE X75 V2 klavye %20 indirim ile 3.400 TL",
+      "url": "https://www.technopat.net/sosyal/konu/mchose-x75-v2-klavye-20-indirim-ile-3-400-tl.4143570/",
+      "sourceName": "Technopat İndirim Köşesi",
+      "sourceType": "rss",
+      "sourceTrust": 0.84,
+      "price": 3400,
+      "currency": "TRY",
+      "category": "Klavye",
+      "postedAt": "2026-07-24T22:18:05.510Z",
+      "score": 48,
+      "rating": "İzlenebilir",
+      "reasons": [
+        "takip kelimesi: klavye",
+        "fiyat algılandı",
+        "kaynak güveni: 84%"
       ]
     },
     {
@@ -49,13 +71,13 @@
       "sourceTrust": 0.86,
       "price": null,
       "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:56.223Z",
+      "category": "Bellek",
+      "postedAt": "2026-07-24T22:18:04.865Z",
       "score": 38,
       "rating": "Zayıf sinyal",
       "reasons": [
-        "watchlist: ram",
-        "source trust: 86%"
+        "takip kelimesi: ram",
+        "kaynak güveni: 86%"
       ]
     },
     {
@@ -66,13 +88,30 @@
       "sourceTrust": 0.86,
       "price": null,
       "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:56.223Z",
+      "category": "Bellek",
+      "postedAt": "2026-07-24T22:18:04.866Z",
       "score": 38,
       "rating": "Zayıf sinyal",
       "reasons": [
-        "watchlist: ram",
-        "source trust: 86%"
+        "takip kelimesi: ram",
+        "kaynak güveni: 86%"
+      ]
+    },
+    {
+      "title": "İncehesap Gaming Gecesi'nde gaming klavye çok uygun fiyata satılacak",
+      "url": "https://www.technopat.net/sosyal/konu/incehesap-gaming-gecesinde-gaming-klavye-cok-uygun-fiyata-satilacak.4147453/",
+      "sourceName": "Technopat İndirim Köşesi",
+      "sourceType": "rss",
+      "sourceTrust": 0.84,
+      "price": null,
+      "currency": null,
+      "category": "Klavye",
+      "postedAt": "2026-07-24T22:18:05.510Z",
+      "score": 38,
+      "rating": "Zayıf sinyal",
+      "reasons": [
+        "takip kelimesi: klavye",
+        "kaynak güveni: 84%"
       ]
     },
     {
@@ -119,30 +158,30 @@
       "sourceTrust": 0.82,
       "price": null,
       "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:55.115Z",
+      "category": "Bellek",
+      "postedAt": "2026-07-24T22:18:03.908Z",
       "score": 37,
       "rating": "Zayıf sinyal",
       "reasons": [
-        "watchlist: ram",
-        "source trust: 82%"
+        "takip kelimesi: ram",
+        "kaynak güveni: 82%"
       ]
     },
     {
       "title": "Telegram görsel fırsat paylaşımı",
-      "url": "https://t.me/indirimkaplani/4127",
+      "url": "https://t.me/indirimkaplani/4142",
       "sourceName": "İndirim Kaplanı",
       "sourceType": "telegram_public",
       "sourceTrust": 0.82,
       "price": null,
       "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:55.115Z",
+      "category": "Bellek",
+      "postedAt": "2026-07-24T22:18:03.909Z",
       "score": 37,
       "rating": "Zayıf sinyal",
       "reasons": [
-        "watchlist: ram",
-        "source trust: 82%"
+        "takip kelimesi: ram",
+        "kaynak güveni: 82%"
       ]
     },
     {
@@ -153,47 +192,13 @@
       "sourceTrust": 0.78,
       "price": null,
       "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:55.705Z",
+      "category": "Bellek",
+      "postedAt": "2026-07-24T22:18:04.389Z",
       "score": 37,
       "rating": "Zayıf sinyal",
       "reasons": [
-        "watchlist: ram",
-        "source trust: 78%"
-      ]
-    },
-    {
-      "title": "Telegram görsel fırsat paylaşımı",
-      "url": "https://t.me/ozelfirsat/16597",
-      "sourceName": "Özel Fırsat",
-      "sourceType": "telegram_public",
-      "sourceTrust": 0.78,
-      "price": null,
-      "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:55.705Z",
-      "score": 37,
-      "rating": "Zayıf sinyal",
-      "reasons": [
-        "watchlist: ram",
-        "source trust: 78%"
-      ]
-    },
-    {
-      "title": "Telegram görsel fırsat paylaşımı",
-      "url": "https://t.me/enesozen",
-      "sourceName": "Enes Özen",
-      "sourceType": "telegram_public",
-      "sourceTrust": 0.78,
-      "price": null,
-      "currency": null,
-      "category": "Memory",
-      "postedAt": "2026-07-20T12:07:56.110Z",
-      "score": 37,
-      "rating": "Zayıf sinyal",
-      "reasons": [
-        "watchlist: ram",
-        "source trust: 78%"
+        "takip kelimesi: ram",
+        "kaynak güveni: 78%"
       ]
     }
   ]

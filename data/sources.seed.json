@@ -1,0 +1,143 @@
+[
+  {
+    "id": "telegram-indirimkaplani",
+    "name": "İndirim Kaplanı",
+    "type": "telegram_public",
+    "url": "https://t.me/indirimkaplani",
+    "publicWebUrl": "https://t.me/s/indirimkaplani",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-onemlifirsatlar",
+    "name": "Önemli Fırsatlar",
+    "type": "telegram_public",
+    "url": "https://t.me/onemlifirsatlar",
+    "publicWebUrl": "https://t.me/s/onemlifirsatlar",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-ozelfirsat",
+    "name": "Özel Fırsat",
+    "type": "telegram_public",
+    "url": "https://t.me/ozelfirsat",
+    "publicWebUrl": "https://t.me/s/ozelfirsat",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-firsatavcilari01",
+    "name": "Fırsat Avcıları",
+    "type": "telegram_public",
+    "url": "https://t.me/firsatavcilari01",
+    "publicWebUrl": "https://t.me/s/firsatavcilari01",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-enesozen",
+    "name": "Enes Özen",
+    "type": "telegram_public",
+    "url": "https://t.me/enesozen",
+    "publicWebUrl": "https://t.me/s/enesozen",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.8,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-amazontrfirsat",
+    "name": "Amazon TR Fırsatları",
+    "type": "telegram_public",
+    "url": "https://t.me/AmazonTRFirsat",
+    "publicWebUrl": "https://t.me/s/AmazonTRFirsat",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-sicakfirsat",
+    "name": "Sıcak Fırsat",
+    "type": "telegram_public",
+    "url": "https://t.me/sicakfirsat",
+    "publicWebUrl": "https://t.me/s/sicakfirsat",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-firsatpaylasim",
+    "name": "Fırsat Paylaşım",
+    "type": "telegram_public",
+    "url": "https://t.me/firsatpaylasim",
+    "publicWebUrl": "https://t.me/s/firsatpaylasim",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.7,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "telegram-indirim-gundemi",
+    "name": "İndirim Gündemi",
+    "type": "telegram_public",
+    "url": "https://t.me/indirim_gundemi",
+    "publicWebUrl": "https://t.me/s/indirim_gundemi",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.7,
+    "pollIntervalMinutes": 30
+  },
+  {
+    "id": "rss-technopat-indirim-kosesi",
+    "name": "Technopat İndirim Köşesi",
+    "type": "rss",
+    "url": "https://www.technopat.net/sosyal/bolum/indirim-kosesi.257/index.rss",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.8,
+    "pollIntervalMinutes": 20
+  },
+  {
+    "id": "rss-shiftdelete-sicak-firsatlar",
+    "name": "ShiftDelete Sıcak Fırsatlar",
+    "type": "rss",
+    "url": "https://forum.shiftdelete.net/forums/sicak-firsatlar.233/index.rss",
+    "active": true,
+    "lastStatus": 200,
+    "trustScore": 0.75,
+    "pollIntervalMinutes": 20
+  },
+  {
+    "id": "rss-donanimhaber-sicak-firsatlar",
+    "name": "DH Sıcak Fırsatlar",
+    "type": "rss",
+    "url": "https://forum.donanimhaber.com/rss/forum/193",
+    "active": false,
+    "lastStatus": 404,
+    "trustScore": 0.7,
+    "pollIntervalMinutes": 60,
+    "note": "Eski prototipten geldi; son kontrolde 404. Silme, yeni RSS URL araştırılacak."
+  },
+  {
+    "id": "rss-donanimarsivi-sicak-firsatlar",
+    "name": "DonanımArşivi Sıcak Fırsatlar",
+    "type": "rss",
+    "url": "https://forum.donanimarsivi.com/forumlar/sicak-firsatlar.22/index.rss",
+    "active": false,
+    "lastStatus": 404,
+    "trustScore": 0.7,
+    "pollIntervalMinutes": 60,
+    "note": "Eski prototipten geldi; son kontrolde 404. Yeni feed araştırılacak."
+  }
+]

@@ -1,18 +1,20 @@
 {
   "name": "dealradar",
-  "version": "0.1.0",
-  "description": "Deal discovery and price alert dashboard for public Telegram channels, forums and tracked products.",
+  "version": "0.2.0",
+  "description": "Türkiye odaklı, herkese açık kaynaklardan fırsat izleme panosu.",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-syntax.js",
+    "check": "node scripts/check-syntax.js && node scripts/validate-data.js",
     "test": "node --test tests/*.test.js",
     "fetch": "node src/cli.js fetch",
+    "health": "node src/cli.js health",
     "report": "node src/cli.js report",
     "build:data": "node src/cli.js build:data",
+    "start": "node dashboard/server.js",
     "dashboard": "node dashboard/server.js"
   },
-  "keywords": ["deals", "price-tracking", "telegram", "rss", "forum", "dashboard", "automation"],
-  "author": "Furkan Koçtürk",
+  "keywords": ["deals", "price-tracking", "telegram", "rss", "dashboard", "alerts"],
+  "author": "Furkan Kocatürk",
   "license": "MIT",
   "engines": { "node": ">=20" }
 }
